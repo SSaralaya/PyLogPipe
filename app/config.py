@@ -13,9 +13,11 @@ class Settings(BaseSettings):
     batch_size: int = 500
     flush_interval_seconds: int = 1
     max_buffer_length: int = 1_000_000
+    max_dlq_size: int = Field(default=5_000, ge=1)
     # Elasticsearch retention configuration
     log_retention_days: int = Field(default=30, ge=1)
     es_log_ilm_policy: str = "pylogpipe-retention"
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()
