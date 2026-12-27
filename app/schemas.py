@@ -15,6 +15,13 @@ class LogEvent(BaseModel):
     host: str | None = Field(default=None, max_length=255)
     event_id: str = Field(default_factory=lambda: str(uuid4()))
 
+    @field_validator("level", mode="before")
+    @classmethod
+    def normalize_level(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return value.strip().upper()
+        return value
+
     @field_validator("timestamp")
     @classmethod
     def ensure_timezone(cls, value):
