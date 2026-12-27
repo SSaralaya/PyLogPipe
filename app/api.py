@@ -23,7 +23,7 @@ def ingest_batch(batch: LogBatch):
 
 ENQUEUE_LUA = """
 local current = redis.call('LLEN', KEYS[1])
-local incoming = #ARGV
+local incoming = #ARGV -1
 local maximum = tonumber(ARGV[1])
 if current + incoming > maximum then
   return -1
