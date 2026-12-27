@@ -28,8 +28,8 @@ local maximum = tonumber(ARGV[1])
 if current + incoming > maximum then
   return -1
 end
-for i = 2, #ARGV do
-  redis.call('RPUSH', KEYS[1], ARGV[i])
+if incoming > 0 then
+    redis.call('RPUSH', KEYS[1], unpack(ARGV, 2, #ARGV))
 end
 return current + incoming
 """
